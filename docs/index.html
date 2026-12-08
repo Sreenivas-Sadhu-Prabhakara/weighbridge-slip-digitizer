@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>Weighbridge slip digitizer for collection centres and mandi gates · Open MSME</title>
+<meta name="description" content="Free offline Android and iOS app for collection-centre and trader gate staff: record gross, tare and net from the weighbridge slip, tie it to the farmer, lot and agreed rate, print or share the slip, and keep the farmer payout ledger. All data stays on the phone.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Weighbridge slip digitizer for collection centres and mandi gates">
+<meta property="og:description" content="Gross, tare and net from the kanta slip, linked to farmer, lot and rate, checked as you type, and fed straight into the payout ledger. Offline, no account.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<script src="assets/theme-init.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <span class="dot"></span>
+      <b>Open MSME</b>
+      <span class="tag">weighbridge slip</span>
+    </a>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" data-themer type="button">Theme</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Agriculture · India + Philippines</div>
+      <h1>Weighbridge slip digitizer for collection centres and mandi gates</h1>
+      <p class="lede">At the gate, gross, tare and net are scribbled on a paper kanta slip, and the link to the farmer, the lot and the agreed rate is lost before the slip reaches the office. This app puts the weighment, the farmer, the lot and the rate on one numbered slip, checks the arithmetic as you type, and feeds the farmer&rsquo;s payout ledger &mdash; on the phone, offline.</p>
+      <div class="who">
+        <span class="pill">Collection-centre and trader gate staff</span>
+        <span class="pill reg">Offline, on-device</span>
+        <span class="pill reg">No account</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="card">
+      <div class="prose">
+        <h2>What it does</h2>
+        <p>Each load that crosses the weighbridge becomes one <strong>gate slip</strong> with its own number, which only ever counts up. The slip holds the <strong>farmer</strong>, the <strong>lot code</strong>, the produce, the vehicle, the number printed on the weighbridge&rsquo;s own paper slip, and a <strong>photo of that paper slip</strong> as evidence.</p>
+        <p>The clerk types what the scale read: <strong>gross and tare</strong>, or only the <strong>net</strong> when that is all the paper shows. The app works out the net, takes off the agreed deductions &mdash; empty-bag weight times the number of bags, and any other agreed deduction <em>with its reason</em> &mdash; and multiplies the payable weight by the <strong>agreed rate</strong>, per kg, per quintal or per tonne.</p>
+        <p>The amount goes straight into that farmer&rsquo;s <strong>payout account</strong>. Payouts (cash, UPI, bank, GCash) are recorded against it, and the farmer&rsquo;s page shows every slip and payout with a running balance. A wrong slip is <strong>voided with a reason</strong>, never deleted, so the slip numbers have no unexplained gaps.</p>
+
+        <h2>The checks it runs before a slip is saved</h2>
+        <p><strong>Blocking</strong> &mdash; the slip cannot be saved until fixed: no farmer or lot; a weight that is not a number; gross without tare or tare without gross; tare not below gross; a net on the paper slip that does not equal gross &minus; tare; bag weight without a bag count; an &ldquo;other&rdquo; deduction with no reason; deductions that leave nothing to pay for; no rate.</p>
+        <p><strong>Warnings</strong> &mdash; shown, and the clerk may save anyway: a reading that is not a multiple of the scale interval <em>e</em> (usually a mis-copied figure); a reading above the scale&rsquo;s Max or below its Min; the scale&rsquo;s verification date has passed or runs out within 30 days; the same paper slip number already entered for the same scale (a double entry); net-only slips; no photo.</p>
+        <p>Max, Min, <em>e</em> and the verification date are <strong>copied by you</strong> from the instrument&rsquo;s data plate and its verification certificate. The app does not know the legal figures for any instrument; it checks readings against what you entered.</p>
+
+        <h2>Worked example</h2>
+        <p>Ramesh K brings maize in 88 jute bags on a truck. The weighbridge prints gross <code>12,460 kg</code> and tare <code>7,180 kg</code>. The agreed rate is <code>&#8377;2,225 per quintal</code>, and the agreed empty-bag weight is <code>0.6 kg</code>.</p>
+        <ol class="steps">
+          <li>Net = 12,460 &minus; 7,180 = <strong>5,280 kg</strong>.</li>
+          <li>Bag deduction = 88 &times; 0.6 = <strong>52.8 kg</strong>; payable weight = <strong>5,227.2 kg</strong> = 52.272 quintals.</li>
+          <li>Amount = 52.272 &times; &#8377;2,225 = <strong>&#8377;1,16,305.20</strong>, worked in whole grams and paise and rounded once, half up.</li>
+          <li>Both readings are multiples of the bridge&rsquo;s 10 kg interval, within its Max and Min, and the verification date is months away, so there are no warnings.</li>
+          <li>The slip is saved as gate slip #1, Ramesh&rsquo;s payout account shows &#8377;1,16,305.20 due, and the slip below is printed or shared.</li>
+        </ol>
+<pre><code>Hosur Farmers Collection Centre
+         WEIGHMENT SLIP
+--------------------------------
+Slip no                       #1
+Date           08 Dec 2026 09:30
+Kanta slip                  4471
+Scale      Gate weighbridge 60 t
+--------------------------------
+Farmer                  Ramesh K
+Village                    Hosur
+Code                        M-17
+Lot                      MZ-1208
+Produce                    Maize
+Vehicle               KA05AB1234
+--------------------------------
+Gross                  12,460 kg
+Tare                    7,180 kg
+Net                     5,280 kg
+Bags 88 x 0.6 kg        -52.8 kg
+Payable weight        5,227.2 kg
+Rate             Rs 2,225.00/qtl
+--------------------------------
+AMOUNT            Rs 1,16,305.20
+--------------------------------
+Amount due is added to your
+payout account at this centre.
+Keep this slip.</code></pre>
+        <p>The slip is 32 plain ASCII characters wide &mdash; the width of a 58&nbsp;mm thermal printer &mdash; so it prints from a Bluetooth printer app through the phone&rsquo;s share sheet and reads correctly when pasted into a chat. A Philippine example works the same way: palay, net 1,165 kg, a 23.3 kg moisture deduction, &#8369;19.50 per kg = &#8369;22,263.15.</p>
+
+        <h2>Rules it is built around</h2>
+        <p><strong>India &mdash; Legal Metrology Act, 2009</strong> and the <strong>Legal Metrology (General) Rules, 2011</strong>: a weighing instrument used in trade must be verified and stamped. The app records each scale&rsquo;s verification-valid-until date and certificate number and warns when it has passed. The re-verification period for your instrument is yours to enter &mdash; check current rules.</p>
+        <p><strong>Philippines &mdash; Republic Act No. 9236, the National Metrology Act of 2003</strong>, and weights-and-measures verification and sealing (DTI / local government). The same verification date and seal number fields apply &mdash; check current rules for who seals your scale and how often.</p>
+        <p><strong>Max, Min and the scale interval <em>e</em></strong> are the terms used for non-automatic weighing instruments in OIML R&nbsp;76 and on instrument data plates. The app uses the values you enter; it does not assume any.</p>
+        <p><strong>Deductions</strong>: which deductions a buyer may take from a farmer&rsquo;s produce differs by state and market rules. The app makes every deduction explicit, with a reason, on the farmer&rsquo;s slip; it does not decide whether a deduction is allowed &mdash; check current rules.</p>
+
+        <h2>Build &amp; run</h2>
+        <p>Flutter 3.44 or newer. Connect a phone, or start an emulator, and run:</p>
+<pre><code>git clone https://github.com/sreenivas-sadhu-prabhakara/weighbridge-slip-digitizer.git
+cd weighbridge-slip-digitizer
+
+flutter pub get
+flutter run                 # on a connected phone or emulator
+
+flutter test                # weighment, deduction, rate and ledger rules
+flutter analyze
+
+flutter build apk --release # Android
+flutter build ios --release # iOS, on a Mac with Xcode</code></pre>
+
+        <h2>What it stores</h2>
+        <p>One JSON file and a folder of slip photos in the app&rsquo;s own storage on the phone. No account, no server, no sync, no analytics, and the released Android app has no internet permission. Settings has CSV exports of every slip and of the payout ledger &mdash; your backup and your hand-off to the office.</p>
+      </div>
+
+      <h2>Features</h2>
+      <div class="featgrid">
+        <div class="feat">
+          <h3>Photo plus figures</h3>
+          <p>Photograph the paper kanta slip and type its figures; the photo stays with the digital slip as evidence.</p>
+        </div>
+        <div class="feat">
+          <h3>Gross &minus; tare, checked</h3>
+          <p>Net is computed, compared with the net on paper, and checked against the scale&rsquo;s interval, Max, Min and verification date.</p>
+        </div>
+        <div class="feat">
+          <h3>Farmer, lot, rate</h3>
+          <p>Every weighment carries who brought it, which lot it joins and the rate agreed at the gate &mdash; per kg, quintal or tonne.</p>
+        </div>
+        <div class="feat">
+          <h3>Deductions in the open</h3>
+          <p>Bag weight &times; bags, and any other deduction with its reason, printed on the farmer&rsquo;s slip.</p>
+        </div>
+        <div class="feat">
+          <h3>Payout ledger</h3>
+          <p>Slips add to the farmer&rsquo;s account, payouts and advances come off it, with a running balance and a shareable statement.</p>
+        </div>
+        <div class="feat">
+          <h3>Lot totals</h3>
+          <p>Net, deductions, payable weight, value and average rate per lot across all its slips.</p>
+        </div>
+        <div class="feat">
+          <h3>Numbered, never deleted</h3>
+          <p>Gate slip numbers only count up. A wrong slip is voided with a reason and stays in the book.</p>
+        </div>
+        <div class="feat">
+          <h3>Offline, exportable</h3>
+          <p>Works with no signal. CSV of all slips and of the payout ledger, sent wherever you choose.</p>
+        </div>
+      </div>
+
+      <div class="note">
+        <p><strong>What this app does not do.</strong> It does <strong>not read the photo</strong>: there is no OCR, so the figures are typed and the photo is evidence. It does <strong>not connect to the weighbridge indicator</strong> (no serial or Bluetooth link). It is <strong>one phone, one book</strong>: no cloud sync, no multi-user gate, no automatic backup &mdash; take the CSV export.</p>
+        <p>It does not issue a legal weighment certificate, does not decide whether a scale is legally fit for use or whether a deduction is lawful, and does not encode any verification period, commission, market fee or tax. The payout ledger records slips and payouts; it is not an accounting package and does not pay anyone. Printing is through the share sheet to a printer app you already have.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · open-source tool for MSMEs in India &amp; the Philippines · MIT</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>
